@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AROUND WORLD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🏨 AROUND WORLD</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#countries">Countries</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Find Your Perfect Stay</h1>
+    <p>Discover amazing hotels across Europe</p>
+    <div class="search-container">
+        <div class="search-row">
+            <div class="search-group">
+                <label>Country</label>
+                <select id="countrySelect"><option value="">Select Country</option></select>
+            </div>
+            <div class="search-group">
+                <label>Check-in</label>
+                <input type="date" id="checkin">
+            </div>
+            <div class="search-group">
+                <label>Check-out</label>
+                <input type="date" id="checkout">
+            </div>
+            <div class="search-group">
+                <label>Guests</label>
+                <select id="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+            </div>
+            <button class="search-btn" onclick="searchHotels()">🔍 Search</button>
+        </div>
+    </div>
+</section>
+
+<div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Searching...</p>
+</div>
+
+<section class="countries-section" id="countries">
+    <h2 class="section-title" id="sectionTitle">Explore Hotels by Country</h2>
+    <div class="countries-grid" id="countriesGrid"></div>
+</section>
+
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalHotelName">Book Your Stay</h2>
+
+        <div id="step1">
+            <div class="form-group"><label>Full Name</label><input type="text" id="customerName" placeholder="John Doe"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="customerEmail" placeholder="john@email.com"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="customerPhone" placeholder="+1 234 567 8900"></div>
+            <button class="confirm-btn" onclick="goToPayment()">Continue to Payment →</button>
+        </div>
+
+        <div id="step2" style="display:none;">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <div class="booking-summary">
+                <h3>📋 Summary</h3>
+                <div class="summary-row"><span>Hotel</span><span id="summaryHotel">—</span></div>
+                <div class="summary-row"><span>Check-in</span><span id="summaryCheckin">—</span></div>
+                <div class="summary-row"><span>Check-out</span><span id="summaryCheckout">—</span></div>
+                <div class="summary-row"><span>Nights</span><span id="summaryNights">—</span></div>
+                <div class="summary-row total"><span>💳 Total</span><span id="summaryTotal">—</span></div>
+            </div>
+            <div class="payment-tabs">
+                <button class="pay-tab active" onclick="switchTab('card',this)">💳 Card</button>
+                <button class="pay-tab" onclick="switchTab('paypal',this)">🅿️ PayPal</button>
+                <button class="pay-tab" onclick="switchTab('crypto',this)">₿ Crypto</button>
+            </div>
+            <div class="payment-panel active" id="panel-card">
+                <div class="form-group"><label>Card Number</label><input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"></div>
+                <div class="form-group"><label>Cardholder Name</label><input type="text" id="cardName" placeholder="JOHN DOE"></div>
+                <div class="payment-row">
+                    <div class="form-group"><label>Expiry</label><input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)"></div>
+                    <div class="form-group"><label>CVV</label><input type="password" id="cardCVV" placeholder="•••" maxlength="4"></div>
+                </div>
+                <button class="confirm-btn" onclick="confirmPayment('card')">🔒 Pay Now</button>
+            </div>
+            <div class="payment-panel" id="panel-paypal">
+                <div class="form-group"><label>PayPal Email</label><input type="email" id="paypalEmail" placeholder="your@paypal.com"></div>
+                <button class="confirm-btn" onclick="confirmPayment('paypal')">Continue with PayPal →</button>
+            </div>
+            <div class="payment-panel" id="panel-crypto">
+                <p style="margin-bottom:1rem;color:#666;">Send to this address:</p>
+                <div style="background:#f8f9fa;padding:1rem;border-radius:10px;font-family:monospace;font-size:0.8rem;word-break:break-all;margin-bottom:1rem;">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div>
+                <button class="confirm-btn" onclick="confirmPayment('crypto')">✅ I've Sent Payment</button>
+            </div>
+        </div>
+
+        <div class="success-screen" id="step3">
+            <div style="font-size:5rem;">🎉</div>
+            <h2>Booking Confirmed!</h2>
+            <p id="successMsg"></p>
+            <button class="confirm-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2026 AROUND WORLD. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">
+        For help and support, contact us at 
+        <a href="mailto:hamza@aroundworld.com" style="color: #667eea; text-decoration: none; font-weight: 600;">hamza@aroundworld.com</a>
+    </p> 
+</footer>
+
+<script src="script.js"></script>7
+</body>
+</html>
